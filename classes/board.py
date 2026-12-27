@@ -7,6 +7,7 @@ class Board:
             raise ValueError("Board size must be even to allow for pairs of cards.")
         self.rows = rows
         self.cols = cols
+        self.values = values
         self.grid = self.build_grid(values)
         
     def build_grid(self, values):
