@@ -1,10 +1,11 @@
 import time
-from board import Board
-
+from .board import Board
 
 class Game:
-    def __init__(self, board):
+    def __init__(self, board, player_name, difficulty):
         self.board = board
+        self.player_name = self.check_player_name(player_name)
+        self.difficulty = difficulty
         self.first_card = None
         self.second_card = None
         self.attempts = 0
@@ -59,3 +60,24 @@ class Game:
         self.matched_pairs = 0
         self.start_time = None
         self.end_time = None
+
+    def elapsed_time(self):
+        if self.start_time is None:
+            return 0
+        if self.end_time is not None:
+            return self.end_time - self.start_time
+        return time.monotonic() - self.start_time
+
+    def get_score(self):
+        wasted = self.attempts - self.matched_pairs
+        score = (self.matched_pairs * self.difficulty.points - wasted * 10 - int(self.elapsed_time()))
+        return max(score, 0)
+
+    def check_player_name(self, player_name):
+        name = player_name.strip()
+        if not name or len(name) > 20:
+            raise ValueError("Name must be 1-20 characters.")
+        return name
+
+    def remaining_pairs(self):
+        return self.board.rows * self.board.cols // 2 - self.matched_pairs
