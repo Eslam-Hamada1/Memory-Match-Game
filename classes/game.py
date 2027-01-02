@@ -70,7 +70,8 @@ class Game:
 
     def get_score(self):
         wasted = self.attempts - self.matched_pairs
-        score = (self.matched_pairs * self.difficulty.points - wasted * 10 - int(self.elapsed_time()))
+        penalized = max(wasted - 3, 0)
+        score = (self.matched_pairs * self.difficulty.points - penalized * 10 - int(self.elapsed_time()))
         return max(score, 0)
 
     def check_player_name(self, player_name):
