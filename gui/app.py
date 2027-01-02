@@ -73,7 +73,7 @@ class App(tk.Tk):
         self.tick_job = None
         self.title("Memory Match")
         self.geometry("760x680")
-        self.resizable(False, False)
+        self.resizable(True, True)
         self.configure(bg=BG)
         self.show_menu()
 
